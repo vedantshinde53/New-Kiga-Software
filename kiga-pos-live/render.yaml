@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: kiga-icecream-pos
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: DB_PATH
+        value: ./data/kiga_pos.db
+      - key: PRINTER_WIDTH
+        value: "48"
+      # After deploy, paste your Render URL here or inside the POS "QR Codes" tab:
+      # - key: PUBLIC_BASE_URL
+      #   value: https://kiga-icecream-pos.onrender.com
